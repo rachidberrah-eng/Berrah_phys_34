@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دروس الدعم - الفيزياء | berrah_phys_34</title>
+    <meta name="description" content="دروس الدعم في الفيزياء - berrah_phys_34 | الأستاذ براح عبد الرشيد"> 
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #134b5f;
+            --secondary: #f0a500;
+            --accent: #e74c3c;
+            --bg-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(240,165,0,0.15) 0%, transparent 70%);
+            animation: pulse 8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.3;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 35px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--text-dark);
+        }
+
+        .btn-primary:hover {
+            background: #e5940a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,165,0,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats {
+            background: var(--white);
+            padding: 60px 5%;
+            margin-top: -50px;
+            position: relative;
+            z-index: 3;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 20px;
+            background: var(--bg-light);
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .about {
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(26,95,122,0.1), rgba(240,165,0,0.1));
+            color: var(--primary);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 8px solid var(--secondary);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .about-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 15px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .experience-badge .number {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        .experience-badge .text {
+            font-weight: 700;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: linear-gradient(135deg, rgba(26,95,122,0.1), rgba(240,165,0,0.1));
+            transform: translateX(-10px);
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .levels {
+            padding: 100px 5%;
+            background: var(--bg-light);
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .level-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .level-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .level-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 25px;
+        }
+
+        .level-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .level-subtitle {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .level-units {
+            text-align: right;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--bg-light);
+        }
+
+        .level-units h3 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .unit-list {
+            list-style: none;
+        }
+
+        .unit-list li {
+            padding: 8px 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .unit-list li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .registration {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+        }
+
+        .registration .section-header {
+            color: var(--white);
+        }
+
+        .registration .section-badge {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+        }
+
+ .registration .section-title {
+            color: var(--white);
+        }
+
+        .registration .section-subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2rem;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .form-label span {
+            color: var(--accent);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+            background: var(--bg-light);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(26,95,122,0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+            background: var(--bg-light);
+            cursor: pointer;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+            background: var(--bg-light);
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(26,95,122,0.4);
+        }
+
+        .contact {
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--bg-light);
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        .contact-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--text-dark);
+            padding: 50px 5% 30px;
+            color: var(--white);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 20px;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .success-text {
+            color: var(--text-light);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .levels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-image {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .stat-item {
+                padding: 20px 15px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .levels-grid {
+                grid-template-comlumns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <span>دروس الدعم</span>
+        </div>
+        <ul id="navLinks">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">عن الأستاذ</a></li>
+            <li><a href="#levels">المستويات</a></li>
+            <li><a href="#register">التسجيل</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🎓 خبرة 15 سنة في التعليم</div>
+            <h1>دروس الدعم في <span>الفيزياء</span></h1>
+            <p>ساعد طلبتنا على تحقيق التفوق في البكالوريا مع أستاذ متخصص وخبير في تدريس العلوم الفيزيائية</p>
+            <div class="hero-buttons">
+                <a href="#register" class="btn btn-primary">
+                    📝 سجّل الآن
+                </a>
+                <a href="#levels" class="btn btn-secondary">
+                    ▶ تصفح المحتويات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats fade-in">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon">👨‍🏫</div>
+                <div class="stat-number">15</div>
+                <div class="stat-label">سنة خبرة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number">3</div>
+                <div class="stat-label">مستويات تعليمية</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🎓</div>
+                <div class="stat-number">500+</div>
+                <div class="stat-label">طالب ناجح</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number">98%</div>
+                <div class="stat-label">نسبة النجاح</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">تعرف على الأستاذ</div>
+                <h2 class="section-title\">الأستاذ براح عبد الرشيد</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="about-img-wrapper">
+                        <img src="teacher-photo.png" alt="الأستاذ براح عبد الرشيد" onerror="this.style.display='none'; this.parentElement.innerHTML='👨‍🏫';">
+                    </div>
+                    <div class="experience-badge">
+                        <span class="number">15</span>
+                        <span class="text">سنة خبرة</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>مدرس فيزياء متخصص ومتفانٍ</h3>
+                    <p>يقدم الأستاذ براح عبد الرشيد دروس دعم قوية في الفيزياء للطلاب في جميع مستويات الثانوي. مع خبرة تمتد لـ 15 عاماً في التدريس، استطاع مساعدة مئات الطلاب على تحقيق نتائج ممتازة في امتحان البكالوريا.</p>
+                    <p>يتميز الأسلوب التربوي للأستاذ بالوضوح والتدرج، مع التركيز على الفهم العميق للمفاهيم الفيزيائية وحل المسائل بطريقة منهجية.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">شرح مبسط وواضح للمفاهيم المعقدة</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">تمارين تطبيقية متنوعة ومتدرجة</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">اختبارات تجريبية محاكاة لامتحان البكالوريا</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">متابعة مستمرة وتقييم دوري</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="levels" id="levels">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">المستويات الدراسية</div>
+                <h2 class="section-title">المحتوى التعليمي</h2>
+            </div>
+            <div class="levels-grid">
+                <div class="level-card fade-in">
+                    <div class="level-icon">1️⃣</div>
+                    <h3 class="level-title">أولى ثانوي</h3>
+                    <p class="level-subtitle">الشعبة: علوم وتكنولوجيا</p>
+                    <div class="level-units">
+                        <h3>الوحدات:</h3>
+                        <ul class="unit-list">
+                            <li>بنية أفراد الأنواع الكيميائية</li>
+                            <li>القوة والحركات المستقيمة</li>
+                            <li>القوة والحركات المنحنية</li>
+                            <li>القوة والحركة والمرجع</li>
+                            <li>دفع وكبح متحرك</li>
+                            <li>من المجهري إلى العياني</li>
+                            <li>التماسك في المادة والفضاء</li>
+                            <li>انكسار الضوء</li>
+                            <li>أطياف الإصدار والإمتصاص</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="level-card fade-in">
+                    <div class="level-icon">2️⃣</div>
+                    <h3 class="level-title">ثانية ثانوي</h3>
+                    <p class="level-subtitle">الشعبة: علوم وتكنولوجيا</p>
+                    <div class="level-units">
+                        <h3>الوحدات:</h3>
+                        <ul class="unit-list">
+                            <li>الطاقة الحركية والانحفاظ</li>
+                            <li>العمل والطاقة الحركية</li>
+                            <li>الطاقة الكامنة</li>
+                            <li>تعيين كمية المادة بالناقلية</li>
+                            <li>الطاقة الداخلية</li>
+                            <li>الحقل المغناطيسي</li>
+                            <li>التحريض الكهرومغناطيسي</li>
+                            <li>العدسات الرقيقة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="level-card fade-in">
+                    <div class="level-icon">3️⃣</div>
+                    <h3 class="level-title">ثالثة ثانوي</h3>
+                    <p class="level-subtitle">بكالوريا - شعبة علوم</p>
+                    <div class="level-units">
+                        <h3>الوحدات:</h3>
+                        <ul class="unit-list">
+                            <li>المتابعة الزمنية لتحول كيميائي</li>
+                            <li>تطور جملة ميكانيكية</li>
+                            <li>دراسة ظواهر كهربائية</li>
+                            <li>تطور جملة كيميائية نحو التوازن</li>
+                            <li>دراسة تحولات نووية</li>
+                            <li>مراقبة تطور جملة كيميائية</li>
+                            <li>تطور جملة مهتزة</li>
+                            <li>ظواهر الانتشار</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="registration" id="register">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">سجّل الآن</div>
+                <h2 class="section-title">نموذج التسجيل</h2>
+                <p class="section-subtitle">املأ النموذج التالي للتسجيل في دروس الدعم</p>
+            </div>
+            <div class="form-container">
+                <form id="registrationForm" onsubmit="submitForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">الاسم الكامل <span>*</span></label>
+                            <input type="text" class="form-input" name="name" required placeholder="أدخل اسمك الكامل">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">رقم الهاتف <span>*</span></label>
+                            <input type="tel" class="form-input" name="phone" required placeholder="07XXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-input" name="email" placeholder="example@email.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">المستوى الدراسي <span>*</span></label>
+                            <select class="form-select" name="level" required>
+                                <option value="">اختر المستوى</option>
+                                <option value="1as">أولى ثانوي</option>
+                                <option value="2as">ثانية ثانوي</option>
+                                <option value="3as">ثالثة ثانوي</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الشعبة</label>
+                            <select class="form-select" name="section">
+                                <option value="">اختر الشعبة</option>
+                                <option value="science">علوم وتكنولوجيا</option>
+                                <option value="math">رياضيات</option>
+                                <option value="tech">تقني رياضي</option>
+                                <option value="lettres">آداب وفلسفة</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المادة المطلوبة</label>
+                        <select class="form-select" name="subject">
+                            <option value="physics">العلوم الفيزيائية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات إضافية</label>
+                        <textarea class="form-textarea" name="notes" placeholder="اكتب أي ملاحظات أو أسئلة تود طرحها..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        ✅ إرسال طلب التسجيل
+                    </button>
+                </form>
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">✓</div>
+                    <h3 class="success-title">تم التسجيل بنجاح!</h3>
+                    <p class="success-text">شكراً لتسجيلك. سنتواصل معك قريباً عبر الهاتف.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">تواصل معنا</div>
+                <h2 class="section-title">معلومات الاتصال</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📞</div>
+                    <h3 class="contact-title">الهاتف</h3>
+                    <p class="contact-info">
+                        <a href="tel:0771998109">0771 998 109</a>
+                    </p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3 class="contact-title">البريد الإلكتروني</h3>
+                    <p class="contact-info">
+                        <a href="mailto:rachid.berrah@gmail.com">rachid.berrah@gmail.com</a>
+                    </p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">💬</div>
+                    <h3 class="contact-title">فيسبوك</h3>
+                    <p class="contact-info">
+                        <a href="https://www.facebook.com/rachid.berrah" target="_blank">الصفحة الرسمية</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>📚 دروس الدعم - الفيزياء</h3>
+                    <p>نقدم دروس دعم متميزة في الفيزياء للطلاب في جميع مستويات الثانوي. مع خبرة 15 عاماً في التدريس نساعدكم على تحقيق التفوق.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الأستاذ</a></li>
+                        <li><a href="#levels">المستويات</a></li>
+                        <li><a href="#register">التسجيل</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>موارد مفيدة</h4>
+                    <ul>
+                        <li><a href="https://sites.google.com/site/faresfergani/" target="_blank">موقع المنجد للفيزياء</a></li>
+                        <li><a href="https://www.facebook.com/rachid.berrah" target="_blank">صفحة الفيسبوك</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 دروس الدعم - الفيزياء | جميع الحقوق محفوظة للأستاذ براح عبد الرشيد</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function submitForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('registrationForm');
+            const successMessage = document.getElementById('successMessage');
+            form.style.display = 'none';
+            successMessage.style.display = 'block';
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 5px 30px rgba(0,0,0,0.15)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            }
+        });
+    </script>
+</body>
+</html>
